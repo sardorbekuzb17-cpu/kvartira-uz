@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Tahrirlash - Kvartira.uz{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-edit"></i></div>
+            <div><h1>Uyni tahrirlash</h1><p>E'lon ma'lumotlarini yangilang</p></div>
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Sarlavha</label>
+                <input type="text" name="title" required value="{{ house.title }}">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Shahar</label>
+                    <select name="city" required>
+                        {% for c in ['Toshkent','Samarqand','Buxoro','Qarshi','Namangan','Andijon',"Farg'ona",'Nukus'] %}
+                        <option value="{{ c }}" {{ 'selected' if house.city == c }}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tuman</label>
+                    <input type="text" name="district" value="{{ house.district or '' }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Manzil</label>
+                <input type="text" name="address" required value="{{ house.address }}">
+            </div>
+
+            <div class="form-row-4">
+                <div class="form-group">
+                    <label>Narx ($)</label>
+                    <input type="number" name="price" required value="{{ house.price }}">
+                </div>
+                <div class="form-group">
+                    <label>Xonalar</label>
+                    <input type="number" name="rooms" required value="{{ house.rooms }}">
+                </div>
+                <div class="form-group">
+                    <label>Maydon (m²)</label>
+                    <input type="number" name="area" required value="{{ house.area }}">
+                </div>
+                <div class="form-group">
+                    <label>Qavat</label>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input type="number" name="floor" value="{{ house.floor }}" style="width:50%">
+                        <span>/</span>
+                        <input type="number" name="total_floors" value="{{ house.total_floors }}" style="width:50%">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tur</label>
+                    <select name="type">
+                        <option value="sotish" {{ 'selected' if house.type == 'sotish' }}>Sotish</option>
+                        <option value="ijara" {{ 'selected' if house.type == 'ijara' }}>Ijara</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Holat</label>
+                    <select name="status">
+                        <option value="yangi" {{ 'selected' if house.status == 'yangi' }}>Yangi</option>
+                        <option value="foydalanilgan" {{ 'selected' if house.status == 'foydalanilgan' }}>Foydalanilgan</option>
+                        <option value="qurilayotgan" {{ 'selected' if house.status == 'qurilayotgan' }}>Qurilayotgan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tavsif</label>
+                <textarea name="description" required>{{ house.description }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Imkoniyatlar</label>
+                <div class="features-grid">
+                    {% set current_features = house.features.split(',') if house.features else [] %}
+                    {% for f in ['Balkon','Lift','Parkovka','Konditsioner','Internet','Mebel','Smart uy','Garaj','Hovli','Issiqxona','Suv'] %}
+                    <label class="feature-checkbox {{ 'checked' if f in current_features }}" onclick="toggleFeature(this)">
+                        <input type="checkbox" name="features" value="{{ f }}" {{ 'checked' if f in current_features }}> <i class="fas fa-check"></i> {{ f }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Rasm URL (vergul bilan ajrating)</label>
+                <input type="text" name="images" value="{{ house.images }}">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" name="phone" value="{{ house.phone or '' }}">
+                </div>
+                <div class="form-group">
+                    <label>Egasi</label>
+                    <input type="text" name="owner" value="{{ house.owner or '' }}">
+                </div>
+            </div>
+
+            <div style="display:flex;gap:14px">
+                <a href="{{ url_for('house_detail', id=house.id) }}" class="btn btn-outline btn-lg" style="flex:1;justify-content:center">Bekor qilish</a>
+                <button type="submit" class="btn btn-primary btn-lg" style="flex:1;justify-content:center"><i class="fas fa-save"></i> Saqlash</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

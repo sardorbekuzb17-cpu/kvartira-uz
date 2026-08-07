@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Kvartira.uz - Uy topish oson!{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>O'zingizga mos <span>uy</span>ni toping</h1>
+        <p>O'zbekistondagi eng yirik uy-joy portalida minglab variantlar orasidan o'zingizga mosini tanlang</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('houses_list') }}" class="btn btn-primary btn-lg" style="background:white;color:var(--primary)"><i class="fas fa-search"></i> Uylarni ko'rish</a>
+            <a href="{{ url_for('add_house') }}" class="btn btn-lg" style="border:2px solid rgba(255,255,255,0.5);color:white"><i class="fas fa-plus"></i> E'lon berish</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--primary)"><i class="fas fa-home"></i></div>
+            <div class="stat-value">{{ total_houses }}+</div>
+            <div class="stat-label">E'lonlar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--success)"><i class="fas fa-users"></i></div>
+            <div class="stat-value">{{ total_users }}+</div>
+            <div class="stat-label">Foydalanuvchilar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--secondary)"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="stat-value">{{ cities|length }}+</div>
+            <div class="stat-label">Shaharlar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--warning)"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-value">95%</div>
+            <div class="stat-label">Muvaffaqiyat</div>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Tavsiya etilgan uylar</h2>
+                <p class="section-subtitle">Eng mashhur va sifatli e'lonlar</p>
+            </div>
+            <a href="{{ url_for('houses_list') }}" class="section-link">Barchasini ko'rish <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="houses-grid">
+            {% for house in houses %}
+            <a href="{{ url_for('house_detail', id=house.id) }}" class="house-card">
+                <div class="house-image">
+                    <img src="{{ house.images.split(',')[0] }}" alt="{{ house.title }}">
+                    <div class="house-badge">
+                        <span class="badge {{ 'badge-sell' if house.type == 'sotish' else 'badge-rent' }}">{{ 'Sotish' if house.type == 'sotish' else 'Ijara' }}</span>
+                        <span class="badge {{ 'badge-new' if house.status == 'yangi' else ('badge-used' if house.status == 'foydalanilgan' else 'badge-building') }}">{{ house.status|capitalize }}</span>
+                    </div>
+                    <div class="house-area-badge"><i class="fas fa-ruler-combined"></i> {{ house.area }} m²</div>
+                </div>
+                <div class="house-body">
+                    <h3 class="house-title">{{ house.title }}</h3>
+                    <p class="house-address"><i class="fas fa-map-marker-alt"></i> {{ house.address }}</p>
+                    <div class="house-features">
+                        <span><i class="fas fa-bed"></i> {{ house.rooms }} xona</span>
+                        <span><i class="fas fa-expand-arrows-alt"></i> {{ house.area }} m²</span>
+                        <span><i class="fas fa-building"></i> {{ house.floor }}/{{ house.total_floors }}-qavat</span>
+                    </div>
+                    <div class="house-footer">
+                        <div class="house-price">${{ "{:,.0f}".format(house.price) }}{{ '/oy' if house.type == 'ijara' }}</div>
+                        <div class="house-date">{{ house.date_added }}</div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background:var(--white)">
+    <div class="container">
+        <div style="text-align:center;margin-bottom:48px">
+            <h2 class="section-title">Nima uchun Kvartira.uz?</h2>
+            <p class="section-subtitle">Biz sizga eng yaxshi xizmatni taqdim etamiz</p>
+        </div>
+        <div class="features-grid-section">
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#dbeafe;color:var(--primary)"><i class="fas fa-shield-alt"></i></div>
+                <h3>Ishonchli</h3>
+                <p>Barcha e'lonlar tekshirilgan va haqiqiy ma'lumotlar asosida joylashtirilgan</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#d1fae5;color:var(--success)"><i class="fas fa-bolt"></i></div>
+                <h3>Tez va qulay</h3>
+                <p>Bir necha daqiqada o'zingizga mos uy toping yoki e'lon bering</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-star"></i></div>
+                <h3>Sifatli xizmat</h3>
+                <p>24/7 qo'llab-quvvatlash va professional maslahatlar</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

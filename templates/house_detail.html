@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ house.title }} - Kvartira.uz{% endblock %}
+{% block content %}
+<div class="container">
+    <a href="{{ url_for('houses_list') }}" style="display:inline-flex;align-items:center;gap:8px;color:var(--gray);font-weight:500;padding:20px 0;transition:all 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--gray)'">
+        <i class="fas fa-arrow-left"></i> Orqaga
+    </a>
+
+    <div class="detail-container">
+        <div>
+            <div class="detail-gallery">
+                <img id="mainImage" src="{{ house.images.split(',')[0] }}" alt="{{ house.title }}">
+                <div class="gallery-badge">
+                    <span class="badge {{ 'badge-sell' if house.type == 'sotish' else 'badge-rent' }}" style="font-size:0.9rem;padding:8px 16px">{{ 'Sotish' if house.type == 'sotish' else 'Ijara' }}</span>
+                    <span class="badge {{ 'badge-new' if house.status == 'yangi' else ('badge-used' if house.status == 'foydalanilgan' else 'badge-building') }}" style="font-size:0.9rem;padding:8px 16px">{{ house.status|capitalize }}</span>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" onclick="toggleLike(this)" title="Sevimlilarga qo'shish"><i class="far fa-heart"></i></button>
+                    <button class="gallery-btn" onclick="shareHouse()" title="Ulashish"><i class="fas fa-share-alt"></i></button>
+                </div>
+            </div>
+            {% if house.images.split(',')|length > 1 %}
+            <div class="gallery-thumbs">
+                {% for img in house.images.split(',') %}
+                <div class="gallery-thumb {{ 'active' if loop.index0 == 0 }}" onclick="changeImage({{ loop.index0 }})">
+                    <img src="{{ img }}" alt="">
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div style="background:white;border-radius:var(--radius-lg);padding:28px;margin-top:24px;box-shadow:var(--shadow)">
+                <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:10px">{{ house.title }}</h2>
+                <p class="detail-address"><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> {{ house.address }}</p>
+
+                <div class="detail-specs">
+                    <div class="spec-card"><i class="fas fa-bed"></i><div class="spec-value">{{ house.rooms }}</div><div class="spec-label">Xonalar</div></div>
+                    <div class="spec-card"><i class="fas fa-expand-arrows-alt"></i><div class="spec-value">{{ house.area }} m²</div><div class="spec-label">Maydon</div></div>
+                    <div class="spec-card"><i class="fas fa-building"></i><div class="spec-value">{{ house.floor }}/{{ house.total_floors }}</div><div class="spec-label">Qavat</div></div>
+                    <div class="spec-card"><i class="fas fa-tag"></i><div class="spec-value">${{ "{:,.0f}".format(house.price) }}{{ '/oy' if house.type == 'ijara' }}</div><div class="spec-label">{{ 'Oylik' if house.type == 'ijara' else 'Narx' }}</div></div>
+                </div>
+
+                <div class="detail-description">
+                    <h3><i class="fas fa-info-circle" style="color:var(--primary)"></i> Tavsif</h3>
+                    <p>{{ house.description }}</p>
+                </div>
+
+                {% if house.features %}
+                <div class="detail-features">
+                    {% for f in house.features.split(',') %}
+                    <span class="feature-tag"><i class="fas fa-check-circle"></i> {{ f }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div>
+            <div class="contact-card">
+                <div class="contact-price">
+                    <div class="price">${{ "{:,.0f}".format(house.price) }}{{ '/oy' if house.type == 'ijara' }}</div>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> {{ house.city }}{% if house.district %}, {{ house.district }}{% endif %}</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon" style="background:#dbeafe;color:var(--primary)"><i class="fas fa-user"></i></div>
+                    <div><div class="contact-item-label">Egasi</div><div class="contact-item-value">{{ house.owner }}</div></div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon" style="background:#d1fae5;color:var(--success)"><i class="fas fa-phone"></i></div>
+                    <div><div class="contact-item-label">Telefon</div><a href="tel:{{ house.phone }}">{{ house.phone }}</a></div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon" style="background:#f3e8ff;color:var(--secondary)"><i class="fas fa-calendar"></i></div>
+                    <div><div class="contact-item-label">Qo'shilgan sana</div><div class="contact-item-value">{{ house.date_added }}</div></div>
+                </div>
+
+                <a href="tel:{{ house.phone }}" class="contact-btn contact-btn-call"><i class="fas fa-phone-alt"></i> Qo'ng'iroq qilish</a>
+
+                {% if session.get('user_id') == house.user_id %}
+                <a href="{{ url_for('edit_house', id=house.id) }}" class="contact-btn contact-btn-edit"><i class="fas fa-edit"></i> Tahrirlash</a>
+                <button class="contact-btn contact-btn-delete" onclick="showDeleteModal({{ house.id }})"><i class="fas fa-trash"></i> O'chirish</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

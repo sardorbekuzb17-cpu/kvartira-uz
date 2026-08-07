@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Uy qo'shish - Kvartira.uz{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-icon" style="background:#dbeafe;color:var(--primary)"><i class="fas fa-home"></i></div>
+            <div><h1>Yangi uy qo'shish</h1><p>E'loningizni to'ldiring</p></div>
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Sarlavha *</label>
+                <input type="text" name="title" required placeholder="Masalan: Shahar markazidagi zamonaviy kvartira">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Shahar *</label>
+                    <select name="city" required>
+                        <option value="">Shahar tanlang</option>
+                        <option value="Toshkent">Toshkent</option>
+                        <option value="Samarqand">Samarqand</option>
+                        <option value="Buxoro">Buxoro</option>
+                        <option value="Qarshi">Qarshi</option>
+                        <option value="Namangan">Namangan</option>
+                        <option value="Andijon">Andijon</option>
+                        <option value="Farg'ona">Farg'ona</option>
+                        <option value="Nukus">Nukus</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tuman</label>
+                    <input type="text" name="district" placeholder="Tuman nomi">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Manzil *</label>
+                <input type="text" name="address" required placeholder="To'liq manzil">
+            </div>
+
+            <div class="form-row-4">
+                <div class="form-group">
+                    <label>Narx ($) *</label>
+                    <input type="number" name="price" required min="0" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Xonalar *</label>
+                    <input type="number" name="rooms" required min="1" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Maydon (m²) *</label>
+                    <input type="number" name="area" required min="1" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Qavat</label>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input type="number" name="floor" min="1" value="1" style="width:50%">
+                        <span>/</span>
+                        <input type="number" name="total_floors" min="1" value="1" style="width:50%">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tur</label>
+                    <select name="type">
+                        <option value="sotish">Sotish</option>
+                        <option value="ijara">Ijara</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Holat</label>
+                    <select name="status">
+                        <option value="yangi">Yangi</option>
+                        <option value="foydalanilgan">Foydalanilgan</option>
+                        <option value="qurilayotgan">Qurilayotgan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tavsif *</label>
+                <textarea name="description" required placeholder="Uy haqida batafsil ma'lumot..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Imkoniyatlar</label>
+                <div class="features-grid">
+                    {% for f in ['Balkon','Lift','Parkovka','Konditsioner','Internet','Mebel','Smart uy','Garaj','Hovli','Issiqxona','Suv'] %}
+                    <label class="feature-checkbox" onclick="toggleFeature(this)">
+                        <input type="checkbox" name="features" value="{{ f }}"> <i class="fas fa-check"></i> {{ f }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Rasm URL (vergul bilan ajrating)</label>
+                <input type="text" name="images" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" name="phone" placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label>Egasi</label>
+                    <input type="text" name="owner" value="{{ session.get('user_name', '') }}" placeholder="To'liq ism">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block"><i class="fas fa-paper-plane"></i> E'lonni joylashtirish</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
