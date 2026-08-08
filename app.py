@@ -5,10 +5,11 @@ from datetime import datetime
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 
+basedir = os.path.abspath(os.path.dirname(__file__))
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'kvartira_secret_key_2026_dev')
+app.secret_key = os.environ.get('SECRET_KEY', 'kvartira_secret_key_2026_prod')
 
-DATABASE = os.path.join(os.path.dirname(__file__), 'kvartira.db')
+DATABASE = os.path.join(basedir, 'kvartira.db')
 
 
 def get_db():
@@ -313,3 +314,5 @@ def api_search():
 if __name__ == '__main__':
     init_db()
     app.run(debug=True, port=5000)
+else:
+    init_db()
